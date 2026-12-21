@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Q-Core Mark Up</title><style>
+*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;font:13px Inter,Arial,sans-serif;color:#1D3A5C;background:#E6E9ED}
+header{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px 8px;background:#EEF9EC;border-bottom:1px solid #C9CDD2}
+button{font:600 12px Inter,Arial,sans-serif;height:28px;padding:0 9px;border:1px solid #C9CDD2;border-radius:4px;background:#fff;color:#1D3A5C;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}button[aria-pressed=true]{background:#005EB8;border-color:#005EB8;color:#fff}#save{background:#1E8A3E;border-color:#1E8A3E;color:#fff}
+button:focus-visible{outline:2px solid #005EB8;outline-offset:1px}
+#color{width:28px;height:28px;padding:2px;border:1px solid #C9CDD2;border-radius:4px;background:#fff}.sp{flex:1}
+#info{display:flex;justify-content:space-between;padding:3px 10px;background:#fff;border-bottom:1px solid #C9CDD2;font-size:12px;min-height:22px}.bad{color:#B42318}
+#pages{flex:1;overflow:auto;padding:12px}.page{position:relative;margin:0 auto 12px;background:#fff;box-shadow:0 1px 4px #0003}.page canvas{position:absolute;width:100%;height:100%}.page svg{position:absolute;touch-action:none;cursor:crosshair}
+[data-tool=erase] .page svg{cursor:default}[data-tool=erase] .mark{cursor:pointer}[data-tool=erase] .mark:hover{opacity:.45}
+#note{position:fixed;width:220px;height:60px;font:13px Helvetica,Arial,sans-serif;background:#FFFFD9;border:2px solid #005EB8;border-radius:3px;z-index:9}
+</style></head><body><header>
+<button data-t="highlight">Highlight</button><button data-t="pen">Pen</button><button data-t="note">Text note</button><button data-t="arrow">Arrow</button><input type="color" id="color" aria-label="Color">
+<button data-t="erase">Eraser</button><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear">Erase all</button>
+<span class="sp"></span><button id="out" aria-label="Zoom out">−</button><span id="zoom">100%</span><button id="in" aria-label="Zoom in">+</button><button id="cancel">Cancel</button><button id="save">Save</button></header>
+<div id="info"><span id="msg" role="status"></span><span id="count"></span></div><div id="pages"></div><textarea id="note" hidden aria-label="Note text"></textarea><script type="module" src="viewer.js"></script></body></html>
