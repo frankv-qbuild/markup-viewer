@@ -16,7 +16,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,.card:focus-visibl
 .th{display:block;width:118px;margin:0 auto 10px;height:auto;padding:0;border:0;background:none;text-align:center;font-weight:500;color:#5B6673}
 .th i{display:block;background:#fff;border:1px solid #C9CDD2;overflow:hidden}.th[aria-current=true] i{border-color:#005EB8;box-shadow:0 0 0 2px #005EB8}.th[aria-current=true]{color:#005EB8;font-weight:700}
 .th canvas,.card canvas{display:block;width:100%;height:100%}
-#pages{flex:1;overflow:auto;padding:14px 20px;min-width:0}.page{position:relative;margin:0 auto 14px;background:#fff;box-shadow:0 1px 4px #0003}
+#pages{flex:1;overflow:auto;padding:14px 20px;min-width:0}#stack{width:max-content;min-width:100%}.page{position:relative;margin:0 auto 14px;background:#fff;box-shadow:0 1px 4px #0003}
 .page>canvas{position:absolute;left:0;top:0;width:100%;height:100%}.page>canvas.fine{width:auto;height:auto}.page svg{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
 [data-tool=select] .page svg{cursor:grab}[data-tool=select] .mark{cursor:move}[data-tool=erase] .page svg{cursor:default}[data-tool=erase] .mark{cursor:pointer}[data-tool=erase] .mark:hover{opacity:.45}
 .pan .page svg,.pan .page svg *{cursor:grabbing!important}
@@ -46,4 +46,4 @@ dialog p{margin:8px 0}#list{height:300px;overflow:auto;border:1px solid #C9CDD2;
 <textarea id="note" hidden aria-label="Note text"></textarea><input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
 <dialog id="dSave"><h2></h2><p id="what"></p><label>Name of the new document<input type="text" id="name"></label><p id="eachRow"><label style="font-weight:600"><input type="checkbox" id="each" style="height:auto"> Make a separate document of every page</label></p><p id="dMsg" role="status"></p><div class="row"><button id="dNo">Cancel</button><button id="dDown">Download only</button><button id="dYes" class="go">Save in Document Center</button></div></dialog>
 <dialog id="dPick"><h2>Add a PDF from the Document Center</h2><input type="search" id="find" placeholder="Search by number or name" aria-label="Search"><div id="list"></div><div class="row"><button id="pNo">Cancel</button></div></dialog>
-<script type="module" src="editor.js?v=1"></script></body></html>
+<script type="module" src="editor.js?v=2"></script></body></html>
