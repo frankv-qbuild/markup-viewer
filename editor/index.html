@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Q-Core Editor</title><style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100vh;display:flex;flex-direction:column;font:13px Inter,Arial,sans-serif;color:#1D3A5C;background:#E6E9ED;overflow:hidden}
+button,select,input{font:600 12px Inter,Arial,sans-serif;height:30px;border:1px solid #C9CDD2;border-radius:4px;background:#fff;color:#1D3A5C}
+button{padding:0 10px;cursor:pointer;white-space:nowrap}button:hover:not(:disabled){background:#F1F5FA}button:disabled{opacity:.4;cursor:default}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:#005EB8;border-color:#005EB8;color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,.card:focus-visible,.th:focus-visible{outline:2px solid #005EB8;outline-offset:1px}
+.go,.go:hover:not(:disabled){background:#1E8A3E;border-color:#1E8A3E;color:#fff}
+#top{display:flex;gap:8px;align-items:center;padding:8px 14px;background:#EEF9EC;border-bottom:1px solid #C9CDD2}
+#title{font-size:16px;font-weight:700;color:#005EB8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#msg{flex:1;min-width:0;font-size:13px;text-align:right;padding-right:6px}.bad{color:#B42318;font-weight:600}.good{color:#1E7A38;font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:5px 6px;align-items:center;padding:7px 14px;background:#fff;border-bottom:1px solid #C9CDD2}
+.sep{width:1px;height:20px;background:#C9CDD2;margin:0 5px}.sp{flex:1}.bar label{display:inline-flex;align-items:center;gap:5px;font-size:12px}
+#color{width:34px;padding:2px}#page{width:46px;text-align:center}select{padding:0 4px}#zoom{min-width:44px;text-align:center;font-weight:600;font-size:12px}
+#work{flex:1;display:flex;min-height:0}#thumbs{width:158px;overflow:auto;background:#F6F7F9;border-right:1px solid #C9CDD2;padding:10px 0;flex:none}
+.th{display:block;width:118px;margin:0 auto 10px;height:auto;padding:0;border:0;background:none;text-align:center;font-weight:500;color:#5B6673}
+.th i{display:block;background:#fff;border:1px solid #C9CDD2;overflow:hidden}.th[aria-current=true] i{border-color:#005EB8;box-shadow:0 0 0 2px #005EB8}.th[aria-current=true]{color:#005EB8;font-weight:700}
+.th canvas,.card canvas{display:block;width:100%;height:100%}
+#pages{flex:1;overflow:auto;padding:14px 20px;min-width:0}.page{position:relative;margin:0 auto 14px;background:#fff;box-shadow:0 1px 4px #0003}
+.page>canvas{position:absolute;left:0;top:0;width:100%;height:100%}.page>canvas.fine{width:auto;height:auto}.page svg{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+[data-tool=select] .page svg{cursor:grab}[data-tool=select] .mark{cursor:move}[data-tool=erase] .page svg{cursor:default}[data-tool=erase] .mark{cursor:pointer}[data-tool=erase] .mark:hover{opacity:.45}
+.pan .page svg,.pan .page svg *{cursor:grabbing!important}
+#load{margin:80px auto;text-align:center;font-size:15px;font-weight:600}
+#note{position:fixed;width:240px;height:70px;font:13px Helvetica,Arial,sans-serif;background:#FFFFD9;border:2px solid #005EB8;border-radius:3px;z-index:9}
+#org{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}#grid{flex:1;overflow:auto;padding:16px;display:flex;flex-wrap:wrap;gap:14px;align-content:flex-start}
+.card{width:150px;padding:8px;background:#fff;border:2px solid #C9CDD2;border-radius:6px;cursor:pointer;text-align:center;font-size:12px;user-select:none}
+.card[aria-selected=true]{border-color:#005EB8;background:#EAF2FB}.card.drop{border-left:6px solid #FFBA05}.card .im{height:150px;display:flex;align-items:center;justify-content:center;margin-bottom:6px;background:#EEF0F3}
+.card .im canvas{width:auto;height:auto;max-width:130px;max-height:146px;box-shadow:0 1px 3px #0004}.card b{display:block}.card span{display:block;color:#5B6673;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#range{width:120px;padding:0 8px;font-weight:500}.hint{padding:6px 14px;background:#FFF8E1;border-bottom:1px solid #F0DFB0;font-size:12px}
+dialog{border:1px solid #C9CDD2;border-radius:8px;padding:18px;width:min(520px,92vw);color:#1D3A5C;box-shadow:0 8px 30px #0004}dialog::backdrop{background:#0004}
+dialog h2{margin:0 0 12px;font-size:16px;color:#005EB8}dialog input[type=text],dialog input[type=search]{width:100%;font-weight:500;padding:0 8px}dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+dialog p{margin:8px 0}#list{height:300px;overflow:auto;border:1px solid #C9CDD2;margin-top:8px;border-radius:4px}#list button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #E6E9ED;border-radius:0;font-weight:500;overflow:hidden;text-overflow:ellipsis}
+</style></head><body>
+<div id="top"><span id="title">Q-Core Editor</span><span id="msg" role="status"></span><button id="copy" disabled title="Saves a copy with your marks on this computer">Download a copy</button><button id="save" class="go" disabled>Save to Drive</button></div>
+<div class="bar"><button id="vA" aria-pressed="true">Annotate</button><button id="vP" aria-pressed="false" disabled>Separate / Combine</button><span class="sep"></span>
+<span id="tools" style="display:contents"><button data-t="select" title="Click a mark to select it, drag to move it, double-click a note to change it. Drag an empty spot to move the sheet.">Select / Move</button><button data-t="highlight">Highlight</button><button data-t="pen">Pen</button><button data-t="line">Line</button><button data-t="arrow">Arrow</button><button data-t="rect">Rectangle</button><button data-t="oval">Ellipse</button><button data-t="cloud">Cloud</button><button data-t="note">Text note</button>
+<select id="stamp" aria-label="Stamp"><option value="">Stamp…</option><option value="#1E8A3E">APPROVED</option><option value="#B45309">REVISE</option><option value="#D92020">VOID</option></select><button data-t="erase">Eraser</button><span class="sep"></span>
+<label>Color <input type="color" id="color"></label><label>Line <select id="width"><option value="1">Thin</option><option value="2">Normal</option><option value="4">Thick</option><option value="8">Extra thick</option></select></label><label>Text <select id="size"><option value="9">Small</option><option value="12">Normal</option><option value="18">Large</option><option value="28">Extra large</option><option value="48">Plan size</option></select></label><span class="sep"></span>
+<button id="undo">Undo</button><button id="redo">Redo</button><button id="del" title="Deletes the selected mark (Delete key)">Delete</button><span class="sp"></span>
+<label>Page <input id="page" inputmode="numeric" aria-label="Go to page"> <span id="of"></span></label><span class="sep"></span><button id="out" aria-label="Zoom out">−</button><span id="zoom"></span><button id="in" aria-label="Zoom in">+</button><button id="fitW">Fit width</button><button id="fitP">Fit page</button></span></div>
+<div id="work"><nav id="thumbs" aria-label="Pages"></nav><main id="pages" tabindex="-1"><p id="load">Opening…</p></main>
+<section id="org" hidden aria-label="Separate or combine pages"><div class="bar"><button id="all">Select all</button><button id="none">Select none</button><label>Pages <input id="range" placeholder="1-3, 5" aria-label="Select pages by number"></label><span class="sep"></span>
+<button id="turn">Rotate</button><button id="drop">Leave out</button><span class="sep"></span><button id="addDoc">+ PDF from Document Center</button><button id="addFile">+ PDF from this computer</button><button id="again">Start over</button><span class="sp"></span>
+<button id="sep" class="go">Separate selected pages…</button><button id="comb" class="go">Save all as one PDF…</button></div>
+<div class="hint">Click pages to select them. Drag a page to change the order. The result is always a <b style="display:inline">new document</b>: the original files stay as they are.</div><div id="grid" role="listbox" aria-multiselectable="true"></div></section></div>
+<textarea id="note" hidden aria-label="Note text"></textarea><input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+<dialog id="dSave"><h2></h2><p id="what"></p><label>Name of the new document<input type="text" id="name"></label><p id="eachRow"><label style="font-weight:600"><input type="checkbox" id="each" style="height:auto"> Make a separate document of every page</label></p><p id="dMsg" role="status"></p><div class="row"><button id="dNo">Cancel</button><button id="dDown">Download only</button><button id="dYes" class="go">Save in Document Center</button></div></dialog>
+<dialog id="dPick"><h2>Add a PDF from the Document Center</h2><input type="search" id="find" placeholder="Search by number or name" aria-label="Search"><div id="list"></div><div class="row"><button id="pNo">Cancel</button></div></dialog>
+<script type="module" src="editor.js?v=1"></script></body></html>
