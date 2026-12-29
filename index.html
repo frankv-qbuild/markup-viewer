@@ -153,7 +153,7 @@ dialog p{margin:8px 0}#list{height:300px;overflow:auto;border:1px solid #C9CDD2;
   const bar = document.querySelector('#bar i'); bar.style.transform = 'scaleX(.04)'; bar.getBoundingClientRect(); bar.style.transition = 'transform 3s ease-out'; bar.style.transform = 'scaleX(.1)';
   fetch('send.html').catch(() => {}); fetch('send.js?v=8').catch(() => {});   // so the window that sends large files opens at once
   for (let i = 1; i <= 6; i++) {
-    try { await import('./editor.js?v=38' + (i > 1 ? '&again=' + i : '')); return; }
+    try { await import('./editor.js?v=39' + (i > 1 ? '&again=' + i : '')); return; }
     catch (x) { e = x; if (!/import|fetch|load/i.test(x.message)) break; await new Promise(ok => setTimeout(ok, 400 * i)); }
   }
   box.className = 'bad'; box.textContent = 'Markup Lite could not load. Check the internet connection, press Cancel and open it again.'; console.error(e);
